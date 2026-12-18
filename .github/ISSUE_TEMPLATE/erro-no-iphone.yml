@@ -8,6 +8,7 @@ body:
       label: Qual atalho apresentou o problema?
       options:
         - vTiktok
+        - vInsta
         - vResize
         - vFrame
         - vPDF

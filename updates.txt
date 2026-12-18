@@ -1,4 +1,5 @@
 vTiktok|3|1.6
+vInsta|1|1.0
 vResize|3|1.2
 vFrame|3|1.2
 vPDF|3|1.2
