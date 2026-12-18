@@ -7,7 +7,7 @@
 **Atalhos para criar GIFs, organizar fotos, montar PDFs e automatizar tarefas no iPhone.**
 
 [![Plataforma: iPhone](https://img.shields.io/badge/Plataforma-iPhone-0066FF?style=for-the-badge&logo=apple&logoColor=white&labelColor=090F20)](#instalação)
-[![Coleção: 11 atalhos](https://img.shields.io/badge/Cole%C3%A7%C3%A3o-11%20atalhos-3485FF?style=for-the-badge&labelColor=090F20)](#catálogo)
+[![Coleção: 12 atalhos](https://img.shields.io/badge/Cole%C3%A7%C3%A3o-12%20atalhos-3485FF?style=for-the-badge&labelColor=090F20)](#catálogo)
 [![Por: Venoy Studio](https://img.shields.io/badge/Por-Venoy%20Studio-2563EB?style=for-the-badge&labelColor=090F20)](https://venoystudio.online/)
 
 [Catálogo](#catálogo) · [Instalação](#instalação) · [Atualizações](#atualizações) · [Manutenção](#manutenção)
@@ -23,6 +23,7 @@
 | Atalho | O que faz | Instalar |
 |:--|:--|:--|
 | **vTiktok** | Baixa vídeos MP4, áudio MP3 e fotos de carrosséis públicos. | [Baixar](shortcuts/vTiktok.shortcut?raw=true) |
+| **vInsta** | Salva Reels e vídeos que o Instagram disponibiliza em páginas públicas de incorporação. | [Baixar](shortcuts/vInsta.shortcut?raw=true) |
 | **vResize** | Redimensiona fotos em lote para 800, 1080 ou 1920 px pelo lado mais longo. | [Baixar](shortcuts/vResize.shortcut?raw=true) |
 | **vFrame** | Recorta um trecho de vídeo e transforma em GIF. | [Baixar](shortcuts/vFrame.shortcut?raw=true) |
 | **vGIF** | Anima uma sequência de fotos em três velocidades. | [Baixar](shortcuts/vGIF.shortcut?raw=true) |
@@ -53,6 +54,8 @@
 Os arquivos estão assinados e a estrutura foi verificada. A execução no iPhone é acompanhada pelo [roteiro de testes](docs/testes-no-iphone.md). Se algo falhar, [relate o erro](https://github.com/paulovenoy/venoyShortcuts/issues/new?template=erro-no-iphone.yml).
 
 O **vTiktok** envia o link da publicação ao TikMate para vídeos ou ao SaveTik para áudio e fotos. O **vWaterEject** só reproduz um som experimental no alto-falante. Em caso de alerta de líquido, siga as [orientações da Apple](https://support.apple.com/pt-br/102643).
+
+Para usar o **vInsta**, compartilhe um Reel ou cole o link ao executar o atalho. Escolha **Fotos** ou **Arquivos** para salvar o MP4. O atalho consulta o próprio Instagram e depende de a publicação estar pública e permitir incorporação.
 
 ## Atualizações
 

@@ -5,6 +5,7 @@ Instale os arquivos assinados do [catálogo](../README.md) e anote a versão do 
 | Atalho | Teste | Resultado esperado |
 |---|---|---|
 | vTiktok | Baixe um vídeo público, um MP3 e um carrossel. | Vídeo reproduz em Fotos, áudio abre em Arquivos e cada foto aparece em Fotos. |
+| vInsta | Compartilhe um Reel público que permita incorporação. Teste salvar em Fotos e em Arquivos. | O MP4 reproduz com imagem e áudio, quando presentes na publicação. |
 | vResize | Compartilhe duas fotos e escolha 800 px. | As duas cópias aparecem em Fotos com o lado maior de 800 px e a proporção preservada. |
 | vFrame | Selecione um vídeo e recorte um trecho curto. | O GIF reproduz o trecho escolhido. |
 | vGIF | Selecione três imagens diferentes. | O GIF alterna entre as três imagens. |

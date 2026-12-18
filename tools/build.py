@@ -38,9 +38,9 @@ def action(name, **params):
                     'WFWorkflowActionParameters': params})
     return ref({'Type': 'ActionOutput', 'OutputUUID': ident, 'OutputName': 'Resultado'})
 
-def text_with(prefix, value):
+def text_with(prefix, value, suffix=''):
     return {'WFSerializationType': 'WFTextTokenString', 'Value': {
-        'string': prefix + '\ufffc',
+        'string': prefix + '\ufffc' + suffix,
         'attachmentsByRange': {'{%d, 1}' % (len(prefix.encode('utf-16-le')) // 2): value['Value']}}}
 
 def video_download_url(token, post_id):
@@ -408,8 +408,62 @@ def vcollage():
         image_menu(collage, 'vCollage.png')
     end_menu(group)
 
+INSTAGRAM = 'https://www.instagram.com/'
+INSTAGRAM_LINK = (
+    r'(?i)https://(?:www\.|m\.)?instagram\.com/'
+    r'(?:[a-z0-9_.]+/)?((?:reels?|p|tv)/[a-z0-9_-]+)(?=[/?#\s<>"’”]|$)'
+)
+INSTAGRAM_VIDEO = (
+    r'(?i)"video_url"\s*:\s*"'
+    r'(https://(?:[a-z0-9-]+\.)*(?:cdninstagram\.com|fbcdn\.net)'
+    r'/[^"<>\s\\]+?\.mp4(?:\?[^"<>\s\\]+)?)"'
+)
+INSTAGRAM_ESCAPES = (
+    (r'\\+/', '/'),
+    (r'\\+"', '"'),
+    (r'(?i)\\+u0026|&amp;', '&'),
+    (r'(?i)\\+u0025', '%'),
+    (r'(?i)\\+u003d|&#61;', '='),
+)
+
+def replace_text(value, pattern, replacement):
+    return action('text.replace', WFInput=text_with('', value),
+                  WFReplaceTextFind=pattern, WFReplaceTextReplace=replacement,
+                  WFReplaceTextRegularExpression=True, WFReplaceTextCaseSensitive=True)
+
+def first_group(matches):
+    return action('text.match.getgroup', matches=first_item(matches), WFGroupIndex='1',
+                  WFGetGroupType='Group At Index')
+
+def vinsta():
+    setvar('Link do Instagram', SHORTCUT_INPUT)
+    missing = start_if(variable('Link do Instagram'), 101)
+    setvar('Link do Instagram', action('ask', WFInputType='Text', WFAskActionPrompt='Cole o link do vídeo ou Reel'))
+    end_if(missing)
+    links = match(variable('Link do Instagram'), INSTAGRAM_LINK)
+    require(links, 'Compartilhe ou cole um link direto de um Reel ou de uma publicação do Instagram.')
+    path = replace_text(first_group(links), r'(?i)^reels/', 'reel/')
+    page = action('downloadurl', WFURL=text_with(INSTAGRAM, path, '/embed/'), WFHTTPMethod='GET',
+                  WFHTTPHeaders=field_map(**{'User-Agent': 'Mozilla/5.0', 'Referer': INSTAGRAM}))
+    # Preserve the HTML source as text so the embedded media URL remains visible to Match Text.
+    source = action('setitemname', WFInput=page, WFName='vInsta-fonte.txt', WFDontIncludeFileExtension=False)
+    for pattern, replacement in INSTAGRAM_ESCAPES:
+        source = replace_text(source, pattern, replacement)
+    candidates = match(source, INSTAGRAM_VIDEO)
+    require(candidates, 'O Instagram não disponibilizou um vídeo nesta página pública. Confira se o link abre sem login e se a publicação permite incorporação.')
+    video = action('downloadurl', WFURL=first_group(candidates), WFHTTPMethod='GET',
+                   WFHTTPHeaders=field_map(**{'User-Agent': 'Mozilla/5.0', 'Referer': INSTAGRAM}))
+    labels = ['🎬 Salvar em Fotos', '📁 Salvar em Arquivos']
+    group = menu('💙 Onde quer salvar o vídeo?', labels)
+    menu_item(group, labels[0])
+    action('savetocameraroll', WFInput=video)
+    menu_item(group, labels[1])
+    save_file(video, 'vInsta.mp4')
+    end_menu(group)
+
 COLLECTION = {
     'vTiktok': (vtiktok, ['WFURLContentItem', 'WFStringContentItem'], 'Mídia do TikTok'),
+    'vInsta': (vinsta, ['WFURLContentItem', 'WFStringContentItem'], 'Reels e vídeos públicos do Instagram'),
     'vResize': (vresize, [IMAGE_TYPE], 'Redimensionar fotos em lote'),
     'vFrame': (vframe, [MEDIA_TYPE], 'Recortar vídeo e criar GIF'),
     'vPDF': (vpdf, [IMAGE_TYPE, PDF_TYPE], 'Montar um PDF'),
