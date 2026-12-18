@@ -4,6 +4,7 @@ import io
 import json
 import math
 import plistlib
+import re
 import struct
 import wave
 import uuid
@@ -12,7 +13,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / 'build'
 CATALOG = json.loads((OUT.parent / 'versions.json').read_text(encoding='utf-8-sig'))
 REPOSITORY = 'paulovenoy/venoyShortcuts'
-VERSION_URL = f'https://raw.githubusercontent.com/{REPOSITORY}/main/versions.json'
+VERSION_URL = f'https://raw.githubusercontent.com/{REPOSITORY}/main/updates.txt'
 actions = []
 current_name = ''
 
@@ -55,10 +56,10 @@ def video_download_url(token, post_id):
 def setvar(name, value):
     action('setvariable', WFVariableName=name, WFInput=value)
 
-def start_if(value, condition=100, **comparison):
+def start_if(value, condition=100):
     group = uid()
     action('conditional', WFInput={'Type': 'Variable', 'Variable': value}, WFCondition=condition,
-           GroupingIdentifier=group, WFControlFlowMode=0, **comparison)
+           GroupingIdentifier=group, WFControlFlowMode=0)
     return group
 
 def end_if(group):
@@ -129,19 +130,26 @@ def menu_item(group, title):
 def end_menu(group):
     action('choosefrommenu', GroupingIdentifier=group, WFControlFlowMode=2)
 
+def update_pattern(name, installed_revision):
+    """Match a newer revision using plain text, without iOS number coercion."""
+    current = str(installed_revision)
+    alternatives = [rf'[1-9][0-9]{{{len(current)},}}']
+    for idx, char in enumerate(current):
+        low = int(char) + 1
+        if low <= 9:
+            digit = str(low) if low == 9 else f'[{low}-9]'
+            remaining = len(current) - idx - 1
+            tail = rf'[0-9]{{{remaining}}}' if remaining else ''
+            alternatives.append(f'{current[:idx]}{digit}{tail}')
+    return rf'(?m)^{re.escape(name)}\|(?:{"|".join(alternatives)})\|[0-9]+(?:\.[0-9]+){{1,2}}[ \t]*\r?$'
+
 def check_for_update(name, installed_revision):
-    # Check after the main action so network trouble cannot block its result.
+    # Save the user's result before checking the network.
     raw = action('downloadurl', WFURL=VERSION_URL, WFHTTPMethod='GET',
-                 WFHTTPHeaders=field_map(**{'Cache-Control': 'no-cache'}))
-    dictionary = action('detect.dictionary', WFInput=raw)
-    record = getkey(dictionary, name)
-    has_record = start_if(record)
-    revision = getkey(record, 'revision')
-    has_revision = start_if(revision)
-    newer = start_if(revision, 2, WFNumberValue=str(installed_revision))
-    version = getkey(record, 'version')
+                 WFHTTPHeaders=field_map(**{'Cache-Control': 'no-cache', 'Accept': 'text/plain'}))
+    newer = start_if(match(raw, update_pattern(name, installed_revision)))
     choices = ['⬇️ Abrir atualização', 'Agora não']
-    group = menu(text_with(f'💙 {name} tem uma nova versão: ', version), choices)
+    group = menu(f'💙 {name} tem uma nova versão', choices)
     menu_item(group, choices[0])
     url = f'https://github.com/{REPOSITORY}/blob/main/shortcuts/{name}.shortcut'
     target = action('url', WFURLActionURL=[url], **{'Show-WFURLActionURL': True})
@@ -150,8 +158,6 @@ def check_for_update(name, installed_revision):
     action('nothing')
     end_menu(group)
     end_if(newer)
-    end_if(has_revision)
-    end_if(has_record)
 
 def media_from_match(value):
     href = action('text.match.getgroup', matches=value, WFGroupIndex='1', WFGetGroupType='Group At Index')
@@ -451,3 +457,11 @@ if __name__ == '__main__':
         if name not in COLLECTION:
             parser.error(f'Atalho desconhecido: {name}')
         build(name)
+    lines = []
+    for name in COLLECTION:
+        release = CATALOG[name]
+        revision, version = release['revision'], release['version']
+        if type(revision) is not int or revision < 1 or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,2}', version):
+            parser.error(f'Versão inválida no catálogo: {name}')
+        lines.append(f'{name}|{revision}|{version}')
+    (OUT.parent / 'updates.txt').write_bytes(('\n'.join(lines) + '\n').encode('ascii'))

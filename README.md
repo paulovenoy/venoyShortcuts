@@ -56,7 +56,7 @@ O **vTiktok** envia o link da publicação ao TikMate para vídeos ou ao SaveTik
 
 ## Atualizações
 
-Ao concluir a tarefa, o atalho consulta o [catálogo de versões](versions.json) no GitHub sem pedir login. Se houver uma versão mais nova, toque em **Abrir atualização**, baixe o arquivo e confirme a substituição no iPhone. Quem instalou a edição sem verificador precisa baixar a versão atual uma vez pelo catálogo acima.
+Ao concluir a tarefa, o atalho consulta a [lista pública de atualizações](updates.txt) no GitHub sem pedir login. Se houver uma versão mais nova, toque em **Abrir atualização**, baixe o arquivo e confirme a substituição no iPhone. Se a edição anterior mostrar um erro de dicionário no fim da execução, baixe a versão atual uma vez pelo catálogo acima.
 
 ## Manutenção
 
@@ -70,7 +70,7 @@ Assine com o comando apropriado para o seu ambiente:
     python tools/sign.py --method mac vResize
     python tools/sign.py --method shortcuty vResize
 
-O primeiro usa o assinador do macOS. O segundo envia somente o arquivo gerado ao [Shortcuty](https://sign.shortcuty.app/). Após testar, publique juntos o código, a revisão e o arquivo assinado em **shortcuts/**. Para gerar ou assinar a coleção inteira, omita o nome do atalho.
+O primeiro usa o assinador do macOS. O segundo envia somente o arquivo gerado ao [Shortcuty](https://sign.shortcuty.app/). Após testar, publique no mesmo commit o código, **versions.json**, **updates.txt** (gerado ao compilar) e o arquivo assinado em **shortcuts/**. Para gerar ou assinar a coleção inteira, omita o nome do atalho.
 
 ---
 
