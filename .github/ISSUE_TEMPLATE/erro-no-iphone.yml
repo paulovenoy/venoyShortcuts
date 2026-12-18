@@ -1,0 +1,44 @@
+name: Erro no iPhone
+description: Relate um problema ao instalar, atualizar ou executar um atalho.
+title: "[Erro] "
+body:
+  - type: dropdown
+    id: atalho
+    attributes:
+      label: Qual atalho apresentou o problema?
+      options:
+        - vTiktok
+        - vResize
+        - vFrame
+        - vPDF
+        - vGIF
+        - vWaterEject
+        - vDice
+        - vCoin
+        - vQR
+        - vOCR
+        - vCollage
+        - Instalação ou atualização de vários atalhos
+    validations:
+      required: true
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões do iOS e do atalho
+      placeholder: "Exemplo: iOS 26.2 e vCollage 1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir?
+      description: Diga se abriu pelo app Atalhos ou pelo menu Compartilhar, o que fez e o que esperava.
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: Qual mensagem apareceu?
+      description: Se uma ação ficou destacada, informe o nome dela. Se enviar um print, oculte dados pessoais.
+    validations:
+      required: true
