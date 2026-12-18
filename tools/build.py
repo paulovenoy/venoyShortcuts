@@ -1,6 +1,7 @@
 import argparse
 import base64
 import io
+import json
 import math
 import plistlib
 import struct
@@ -9,6 +10,9 @@ import uuid
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / 'build'
+CATALOG = json.loads((OUT.parent / 'versions.json').read_text(encoding='utf-8-sig'))
+REPOSITORY = 'paulovenoy/venoyShortcuts'
+VERSION_URL = f'https://raw.githubusercontent.com/{REPOSITORY}/main/versions.json'
 actions = []
 current_name = ''
 
@@ -51,10 +55,10 @@ def video_download_url(token, post_id):
 def setvar(name, value):
     action('setvariable', WFVariableName=name, WFInput=value)
 
-def start_if(value, condition=100):
+def start_if(value, condition=100, **comparison):
     group = uid()
     action('conditional', WFInput={'Type': 'Variable', 'Variable': value}, WFCondition=condition,
-           GroupingIdentifier=group, WFControlFlowMode=0)
+           GroupingIdentifier=group, WFControlFlowMode=0, **comparison)
     return group
 
 def end_if(group):
@@ -125,6 +129,30 @@ def menu_item(group, title):
 def end_menu(group):
     action('choosefrommenu', GroupingIdentifier=group, WFControlFlowMode=2)
 
+def check_for_update(name, installed_revision):
+    # Check after the main action so network trouble cannot block its result.
+    raw = action('downloadurl', WFURL=VERSION_URL, WFHTTPMethod='GET',
+                 WFHTTPHeaders=field_map(**{'Cache-Control': 'no-cache'}))
+    dictionary = action('detect.dictionary', WFInput=raw)
+    record = getkey(dictionary, name)
+    has_record = start_if(record)
+    revision = getkey(record, 'revision')
+    has_revision = start_if(revision)
+    newer = start_if(revision, 2, WFNumberValue=str(installed_revision))
+    version = getkey(record, 'version')
+    choices = ['⬇️ Abrir atualização', 'Agora não']
+    group = menu(text_with(f'💙 {name} tem uma nova versão: ', version), choices)
+    menu_item(group, choices[0])
+    url = f'https://github.com/{REPOSITORY}/blob/main/shortcuts/{name}.shortcut'
+    target = action('url', WFURLActionURL=[url], **{'Show-WFURLActionURL': True})
+    action('openurl', WFInput=target)
+    menu_item(group, choices[1])
+    action('nothing')
+    end_menu(group)
+    end_if(newer)
+    end_if(has_revision)
+    end_if(has_record)
+
 def media_from_match(value):
     href = action('text.match.getgroup', matches=value, WFGroupIndex='1', WFGetGroupType='Group At Index')
     url = action('text.replace', WFInput=text_with('', href), WFReplaceTextFind='&amp;',
@@ -163,7 +191,7 @@ def save_video(link):
 
 def vtiktok():
     action('comment', WFCommentActionText=(
-        'vTiktok 1.4 💙\n' + CREDITS + '\n\n'
+        f"vTiktok {CATALOG['vTiktok']['version']} 💙\n" + CREDITS + '\n\n'
         'Vídeo sem marca-d’água, MP3 e fotos de carrossel. '
         'O link da publicação é enviado ao TikMate para vídeo ou ao SaveTik para MP3 e fotos.'))
     options = ['🎬 Vídeo sem marca-d’água', '🎧 Áudio MP3', '🖼️ Fotos do carrossel', '💙 Sobre a Venoy Studio']
@@ -370,7 +398,7 @@ def vcollage():
     group = menu('💙 Layout da colagem', labels)
     for label, mode in zip(labels, ['In a Grid', 'Vertically']):
         menu_item(group, label)
-        collage = action('combineimages', WFInput=images, WFImageCombineMode=mode, WFImageCombineSpacing=12)
+        collage = action('image.combine', WFInput=images, WFImageCombineMode=mode, WFImageCombineSpacing=12)
         image_menu(collage, 'vCollage.png')
     end_menu(group)
 
@@ -393,9 +421,11 @@ def build(name):
     current_name = name
     actions.clear()
     create, types, description = COLLECTION[name]
+    release = CATALOG[name]
     if name != 'vTiktok':
-        action('comment', WFCommentActionText=f'{name} 1.0 💙\n{description}\n\n{CREDITS}')
+        action('comment', WFCommentActionText=f"{name} {release['version']} 💙\n{description}\n\n{CREDITS}")
     create()
+    check_for_update(name, release['revision'])
     workflow = {
         'WFWorkflowName': name,
         'WFWorkflowActions': actions,
