@@ -22,7 +22,7 @@ Baixe o arquivo **.shortcut**, abra em **Arquivos** e toque em **Adicionar Atalh
 
 A versão instalada precisa ter o verificador. Se você instalou a primeira edição da coleção, baixe cada atalho atualizado uma vez pelo catálogo. Depois de concluir a tarefa, o atalho consulta [versions.json](versions.json) no GitHub. Quando encontrar uma revisão mais nova, oferece **Abrir atualização**. Na página do GitHub, use **Download raw file**, abra o arquivo novo no iPhone e confirme a substituição em Atalhos. A troca exige sua confirmação. A consulta usa a internet e não exige login.
 
-A estrutura dos arquivos foi verificada e os instaladores estão assinados. Os novos fluxos ainda precisam de teste no iPhone. O vTiktok depende de TikMate para vídeo e SaveTik para áudio e fotos. Quando você pede um download, o link da publicação é enviado ao serviço correspondente.
+A estrutura dos arquivos foi verificada e os instaladores estão assinados. Use o [roteiro de testes no iPhone](docs/testes-no-iphone.md) para conferir os fluxos e relatar erros. O vTiktok depende de TikMate para vídeo e SaveTik para áudio e fotos. Quando você pede um download, o link da publicação é enviado ao serviço correspondente.
 
 O **vWaterEject** é um som experimental para o alto-falante e não faz diagnóstico nem seca o conector. Para um alerta de líquido, siga as [orientações da Apple](https://support.apple.com/pt-br/102643).
 
