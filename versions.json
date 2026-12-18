@@ -1,13 +1,13 @@
 {
-  "vTiktok": { "version": "1.5", "revision": 2 },
-  "vResize": { "version": "1.1", "revision": 2 },
-  "vFrame": { "version": "1.1", "revision": 2 },
-  "vPDF": { "version": "1.1", "revision": 2 },
-  "vGIF": { "version": "1.1", "revision": 2 },
-  "vWaterEject": { "version": "1.1", "revision": 2 },
-  "vDice": { "version": "1.1", "revision": 2 },
-  "vCoin": { "version": "1.1", "revision": 2 },
-  "vQR": { "version": "1.1", "revision": 2 },
-  "vOCR": { "version": "1.1", "revision": 2 },
-  "vCollage": { "version": "1.1", "revision": 2 }
+  "vTiktok": { "version": "1.6", "revision": 3 },
+  "vResize": { "version": "1.2", "revision": 3 },
+  "vFrame": { "version": "1.2", "revision": 3 },
+  "vPDF": { "version": "1.2", "revision": 3 },
+  "vGIF": { "version": "1.2", "revision": 3 },
+  "vWaterEject": { "version": "1.2", "revision": 3 },
+  "vDice": { "version": "1.2", "revision": 3 },
+  "vCoin": { "version": "1.2", "revision": 3 },
+  "vQR": { "version": "1.2", "revision": 3 },
+  "vOCR": { "version": "1.2", "revision": 3 },
+  "vCollage": { "version": "1.2", "revision": 3 }
 }

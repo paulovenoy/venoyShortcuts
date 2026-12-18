@@ -1,0 +1,11 @@
+vTiktok|3|1.6
+vResize|3|1.2
+vFrame|3|1.2
+vPDF|3|1.2
+vGIF|3|1.2
+vWaterEject|3|1.2
+vDice|3|1.2
+vCoin|3|1.2
+vQR|3|1.2
+vOCR|3|1.2
+vCollage|3|1.2
