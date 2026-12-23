@@ -2,13 +2,9 @@
 
 <img src="./assets/venoy-shortcuts-banner.png" alt="Venoy Studio · venoyShortcuts, atalhos para iPhone" width="860" />
 
-# 💙 venoyShortcuts
+# venoyShortcuts
 
-**Atalhos para criar GIFs, organizar fotos, montar PDFs e automatizar tarefas no iPhone.**
-
-[![Plataforma: iPhone](https://img.shields.io/badge/Plataforma-iPhone-0066FF?style=for-the-badge&logo=apple&logoColor=white&labelColor=090F20)](#instalação)
-[![Coleção: 12 atalhos](https://img.shields.io/badge/Cole%C3%A7%C3%A3o-12%20atalhos-3485FF?style=for-the-badge&labelColor=090F20)](#catálogo)
-[![Por: Venoy Studio](https://img.shields.io/badge/Por-Venoy%20Studio-2563EB?style=for-the-badge&labelColor=090F20)](https://venoystudio.online/)
+12 atalhos para iPhone. Comece pelo [vFrame](shortcuts/vFrame.shortcut?raw=true) para recortar um vídeo ou pelo [vGIF](shortcuts/vGIF.shortcut?raw=true) para animar fotos.
 
 [Catálogo](#catálogo) · [Instalação](#instalação) · [Atualizações](#atualizações) · [Manutenção](#manutenção)
 
@@ -18,7 +14,9 @@
 
 ## Catálogo
 
-### 🎬 Mídia e criação
+No iPhone, toque em **Baixar** na linha do atalho e abra o arquivo no app Atalhos. Confira as ações e os serviços externos antes de permitir o acesso às suas fotos.
+
+### Mídia e criação
 
 | Atalho | O que faz | Instalar |
 |:--|:--|:--|
@@ -29,7 +27,7 @@
 | **vGIF** | Anima uma sequência de fotos em três velocidades. | [Baixar](shortcuts/vGIF.shortcut?raw=true) |
 | **vCollage** | Combina fotos em grade ou faixa vertical. | [Baixar](shortcuts/vCollage.shortcut?raw=true) |
 
-### 🔹 Utilidades
+### Utilidades
 
 | Atalho | O que faz | Instalar |
 |:--|:--|:--|
@@ -38,7 +36,7 @@
 | **vQR** | Cria um QR Code a partir de texto ou link. | [Baixar](shortcuts/vQR.shortcut?raw=true) |
 | **vWaterEject** | Toca um tom experimental de seis segundos ou abre o guia da Apple sobre alertas de líquido. | [Baixar](shortcuts/vWaterEject.shortcut?raw=true) |
 
-### 🎲 Diversão
+### Diversão
 
 | Atalho | O que faz | Instalar |
 |:--|:--|:--|
