@@ -4,13 +4,30 @@
 
 # venoyShortcuts
 
+**Doze atalhos para acelerar tarefas no iPhone.**
+
+![iOS • Atalhos](https://img.shields.io/badge/iOS%20%E2%80%A2%20Atalhos-4169E1?style=flat-square) ![Python](https://img.shields.io/badge/Python-111827?style=flat-square) ![12 atalhos](https://img.shields.io/badge/12%20atalhos-4169E1?style=flat-square)
+
 12 atalhos para iPhone. Comece pelo [vFrame](shortcuts/vFrame.shortcut?raw=true) para recortar um vídeo ou pelo [vGIF](shortcuts/vGIF.shortcut?raw=true) para animar fotos.
 
 [Catálogo](#catálogo) · [Instalação](#instalação) · [Atualizações](#atualizações) · [Manutenção](#manutenção)
 
 </div>
 
+
 ---
+
+## Visão geral
+
+Uma coleção de atalhos para mídia, produtividade e pequenas tarefas, com catálogo para instalação e documentação de manutenção.
+
+| Recurso | Experiência |
+| :--- | :--- |
+| **Mídia** | Redimensionamento, GIFs e colagens. |
+| **Utilidades** | PDF, OCR e QR Code. |
+| **Diversão** | Dados e cara ou coroa. |
+
+> Use os recursos de mídia apenas com conteúdo ao qual você tenha direito de acesso e reutilização; revise as permissões e os serviços externos antes de instalar.
 
 ## Catálogo
 
@@ -77,8 +94,8 @@ O primeiro usa o assinador do macOS. O segundo envia somente o arquivo gerado ao
 
 <div align="center">
 
-**Feito pela Venoy Studio · Paulo Venoy**
+**VENOY STUDIO · PAULO VENOY**
 
-[Site](https://venoystudio.online/) · [Instagram @venoystudio](https://www.instagram.com/venoystudio/) · [GitHub @paulovenoy](https://github.com/paulovenoy)
+[Perfil](https://github.com/paulovenoy) · [Venoy Studio](https://venoystudio.online/) · [Instagram](https://instagram.com/paulovenoy)
 
 </div>
