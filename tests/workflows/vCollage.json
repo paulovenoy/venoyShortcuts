@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    "WFImageContentItem"
+  ],
+  "actions": [
+    {
+      "id": "image.combine",
+      "parameters": {
+        "WFImageCombineMode": [
+          "In a Grid",
+          "Vertically"
+        ],
+        "WFImageCombineSpacing": [
+          12,
+          12
+        ]
+      }
+    }
+  ]
+}
