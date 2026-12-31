@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    "WFImageContentItem"
+  ],
+  "actions": [
+    {
+      "id": "extracttextfromimage"
+    },
+    {
+      "id": "setclipboard",
+      "parameters": {
+        "WFLocalOnly": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "share"
+    }
+  ]
+}
