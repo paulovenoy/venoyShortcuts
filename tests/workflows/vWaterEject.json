@@ -1,0 +1,19 @@
+{
+  "inputs": [],
+  "actions": [
+    {
+      "id": "playsound"
+    },
+    {
+      "id": "base64encode",
+      "parameters": {
+        "WFEncodeMode": [
+          "Decode"
+        ]
+      }
+    },
+    {
+      "id": "openurl"
+    }
+  ]
+}
