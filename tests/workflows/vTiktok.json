@@ -1,0 +1,14 @@
+{
+  "inputs": [
+    "WFURLContentItem",
+    "WFStringContentItem"
+  ],
+  "actions": [
+    {
+      "id": "savetocameraroll"
+    },
+    {
+      "id": "downloadurl"
+    }
+  ]
+}
