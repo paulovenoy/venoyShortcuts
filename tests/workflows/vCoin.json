@@ -1,0 +1,16 @@
+{
+  "inputs": [],
+  "actions": [
+    {
+      "id": "getitemfromlist",
+      "parameters": {
+        "WFItemSpecifier": [
+          "Random Item"
+        ]
+      }
+    },
+    {
+      "id": "showresult"
+    }
+  ]
+}
