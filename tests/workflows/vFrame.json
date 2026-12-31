@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    "WFAVAssetContentItem"
+  ],
+  "actions": [
+    {
+      "id": "trimvideo"
+    },
+    {
+      "id": "makegif",
+      "parameters": {
+        "WFMakeGIFActionDelayTime": [
+          "0.12"
+        ]
+      }
+    }
+  ]
+}
