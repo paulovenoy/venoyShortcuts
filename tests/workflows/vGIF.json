@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    "WFImageContentItem"
+  ],
+  "actions": [
+    {
+      "id": "makegif",
+      "parameters": {
+        "WFMakeGIFActionDelayTime": [
+          "0.12",
+          "0.30",
+          "0.65"
+        ],
+        "WFMakeGIFActionLoopEnabled": [
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}
