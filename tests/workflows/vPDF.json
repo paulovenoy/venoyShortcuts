@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    "WFImageContentItem",
+    "WFPDFContentItem"
+  ],
+  "actions": [
+    {
+      "id": "makepdf",
+      "parameters": {
+        "WFPDFIncludeMargin": [
+          false
+        ],
+        "WFPDFDocumentMergeBehavior": [
+          "Append"
+        ]
+      }
+    }
+  ]
+}
