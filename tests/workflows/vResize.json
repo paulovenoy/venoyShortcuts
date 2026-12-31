@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    "WFImageContentItem"
+  ],
+  "actions": [
+    {
+      "id": "image.resize",
+      "parameters": {
+        "WFImageResizeKey": [
+          "Longest Edge",
+          "Longest Edge",
+          "Longest Edge"
+        ],
+        "WFImageResizeLength": [
+          "800",
+          "1080",
+          "1920"
+        ]
+      }
+    }
+  ]
+}
