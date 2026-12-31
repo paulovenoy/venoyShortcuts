@@ -1,0 +1,16 @@
+{
+  "inputs": [
+    "WFURLContentItem",
+    "WFStringContentItem"
+  ],
+  "actions": [
+    {
+      "id": "generatebarcode",
+      "parameters": {
+        "WFQRErrorCorrectionLevel": [
+          "Medium"
+        ]
+      }
+    }
+  ]
+}
