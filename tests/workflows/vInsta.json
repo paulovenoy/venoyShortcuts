@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    "WFURLContentItem",
+    "WFStringContentItem"
+  ],
+  "actions": [
+    {
+      "id": "downloadurl",
+      "parameters": {
+        "WFHTTPMethod": [
+          "GET",
+          "GET",
+          "GET"
+        ]
+      }
+    },
+    {
+      "id": "savetocameraroll"
+    }
+  ]
+}
